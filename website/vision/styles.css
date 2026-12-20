@@ -38,7 +38,7 @@ h1 .vb{font:700 46px/1.1 var(--script);white-space:nowrap;transform:rotate(-3deg
 .heart.full{color:#c0392b;transform:scale(1.15)}
 
 /* ---------- Karten ---------- */
-.card{position:absolute}
+.card{position:absolute;z-index:2}   /* über Palmblättern und Notizbuch */
 .card h2{display:flex;align-items:center;justify-content:center;min-height:38px;margin:0 14px;padding:2px 8px;text-align:center;
   font:700 24px/1.05 var(--script);background:linear-gradient(95deg,#e9b63d,#f7d470 55%,#e6ae33);border-radius:14px 6px 16px 5px;position:relative;z-index:1}
 .card.dark h2{background:var(--green);color:var(--cream)}
