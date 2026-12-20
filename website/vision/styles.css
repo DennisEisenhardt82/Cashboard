@@ -91,7 +91,7 @@ h1 .vb{font:700 46px/1.1 var(--script);white-space:nowrap;transform:rotate(-3deg
 /* Wer in Windows Animationen ausgeschaltet hat, sieht ein ruhiges Bild */
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.steam{display:none}.sun{opacity:.4}}
 
-img[data-photo]:not([src]){visibility:hidden}
+img[data-photo]:not([src]),.hero:not([src]){visibility:hidden}
 .pic{display:none;aspect-ratio:16/9;background:#2c5a40 var(--collage,none) no-repeat}
 .toggle{border:0;background:none;color:inherit;font:inherit}
 .toggle:disabled{cursor:default}
@@ -100,10 +100,20 @@ img[data-photo]:not([src]){visibility:hidden}
 .notice{max-width:760px;margin:12px auto 0;padding:12px 16px;border-radius:12px;background:var(--cream);font-size:14px}
 .notice a{color:var(--green);font-weight:700}
 
+[hidden]{display:none!important}
+.toolbar button[aria-pressed="true"]{background:var(--gold);color:#1d1d17}
+.toolbar select{border:0;border-radius:999px;padding:8px 12px;background:var(--cream);color:var(--green);font:700 14px var(--serif)}
+/* Frühling, Herbst, Winter haben ihr eigenes Notizbuch im Bild: dort liegt nur ein Zettel */
+body:not([data-season="sommer"]) :is(.notebook,.bloom,.paper){display:none}
+@media print, screen and (min-width:701px){
+  body:not([data-season="sommer"]) .next{left:70px;top:1058px;width:260px;padding:4px 8px 8px;transform:rotate(-4deg);background:rgba(253,246,227,.93);border-radius:14px}
+}
+
 /* ---------- Handy: Karten untereinander statt Plakat ---------- */
 @media screen and (max-width:700px){
   body{background:var(--green);padding-bottom:env(safe-area-inset-bottom)}
-  .toolbar{gap:8px;padding:10px 12px}
+  .toolbar{gap:8px;padding:10px 12px;flex-wrap:wrap}
+  .toolbar button,.toolbar select{padding:7px 12px;font-size:13px}
   .toolbar a,.toolbar button,.status{white-space:nowrap}
   .status{font-size:12px}
   .stage{width:auto;height:auto;margin:0}

@@ -17,6 +17,14 @@
 <div class="toolbar">
   <a class="back" id="back" href="../" hidden>← Cashboard</a>
   <span class="status" id="status" role="status"></span>
+  <button id="seasonBtn" type="button" aria-pressed="false">🍂 Jahreszeiten</button>
+  <select id="season" aria-label="Jahreszeit" hidden>
+    <option value="auto">Nach Datum</option>
+    <option value="fruehling">Frühling</option>
+    <option value="sommer">Sommer (Original)</option>
+    <option value="herbst">Herbst</option>
+    <option value="winter">Winter</option>
+  </select>
   <button id="printBtn" type="button">🖨 Drucken</button>
 </div>
 
@@ -24,7 +32,7 @@
 
 <div class="stage" id="stage">
   <main class="board" id="board">
-    <img class="layer hero" data-photo="collage.jpg" alt="">
+    <img class="layer hero" alt="">
 
     <div class="pic family" role="img" aria-label="Unsere Familie"></div>
 

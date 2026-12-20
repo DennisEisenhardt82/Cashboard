@@ -70,20 +70,60 @@ async function load() {
 }
 
 // Die Fotos liegen nicht offen auf der Website, sondern im privaten Speicher
-async function loadPhotos() {
-  const images = [...document.querySelectorAll("img[data-photo]")];
-  const names = [...new Set(images.map(i => i.dataset.photo))];
-  await Promise.all(names.map(async name => {
-    let url = "img/" + name;
-    if (!EXE) {
+const SEASONS = { fruehling: "fruehling.jpg", sommer: "collage.jpg", herbst: "herbst.jpg", winter: "winter.jpg" };
+const urls = {};
+
+async function photo(name) {
+  if (!urls[name]) {
+    if (EXE) urls[name] = "img/" + name;
+    else {
       const { data, error } = await sb.storage.from("vision").download(name);
-      if (error) return notice("Die Fotos fehlen noch: in Supabase unter <b>Storage → vision</b> die Dateien collage.jpg und notizbuch.png hochladen.");
-      url = URL.createObjectURL(data);
+      if (error) return null;
+      urls[name] = URL.createObjectURL(data);
     }
-    images.filter(i => i.dataset.photo === name).forEach(i => i.src = url);
-    if (name === "collage.jpg") document.documentElement.style.setProperty("--collage", `url("${url}")`);
-  }));
+  }
+  return urls[name];
 }
+
+// Ohne den Knopf bleibt immer das Original. Die Wahl gilt pro Gerät.
+const seasonsOn = () => { try { return localStorage.getItem("vision-seasons-on") === "1"; } catch (e) { return false; } };
+const chosenSeason = () => { try { return localStorage.getItem("vision-season") || "auto"; } catch (e) { return "auto"; } };
+const seasonToday = () => ["winter", "winter", "fruehling", "fruehling", "fruehling", "sommer", "sommer", "sommer",
+  "herbst", "herbst", "herbst", "winter"][new Date().getMonth()];
+
+async function showSeason() {
+  const on = seasonsOn();
+  $("#seasonBtn").setAttribute("aria-pressed", on);
+  $("#season").hidden = !on;
+  let season = !on ? "sommer" : chosenSeason() === "auto" ? seasonToday() : chosenSeason();
+  let url = await photo(SEASONS[season]);
+  $("#notice").hidden = true;
+  if (!url) {
+    notice(`Für diese Jahreszeit fehlt noch <b>${SEASONS[season]}</b> unter Storage → vision. Solange bleibt das Sommerbild.`);
+    season = "sommer";
+    url = await photo(SEASONS.sommer);
+  }
+  if (!url) return notice("Die Fotos fehlen noch: bitte in Supabase unter <b>Storage → vision</b> hochladen.");
+  document.querySelector(".hero").src = url;
+  document.documentElement.style.setProperty("--collage", `url("${url}")`);
+  document.body.dataset.season = season;
+}
+
+async function loadPhotos() {
+  $("#season").value = chosenSeason();
+  await showSeason();
+  const url = await photo("notizbuch.png");
+  if (url) document.querySelectorAll("img[data-photo='notizbuch.png']").forEach(i => i.src = url);
+}
+
+$("#seasonBtn").addEventListener("click", () => {
+  try { localStorage.setItem("vision-seasons-on", seasonsOn() ? "0" : "1"); } catch (e) {}
+  showSeason();
+});
+$("#season").addEventListener("change", e => {
+  try { localStorage.setItem("vision-season", e.target.value); } catch (err) {}
+  showSeason();
+});
 
 let queue = Promise.resolve();
 const waiting = new Map();   // Karte -> Timer, noch nicht gespeicherte Änderungen

@@ -95,7 +95,8 @@ Die Seite `website/vision/` (✨ im Cashboard) zeigt das Vision Board am Handy u
 Einmalig einrichten:
 
 1. Supabase → **SQL Editor** → Inhalt von `supabase/vision.sql` → **Run**.
-2. Supabase → **Storage → vision** → `collage.jpg` und `notizbuch.png` aus `VisionBoard/img/` hochladen.
+2. Supabase → **Storage → vision** → aus `VisionBoard/img/` hochladen: `collage.jpg` (Sommer), `fruehling.jpg`,
+   `herbst.jpg`, `winter.jpg` und `notizbuch.png`.
 
 Die Fotos gehören nicht in `website/` und nicht ins Repo. `VisionBoard/build.ps1` baut zusätzlich
 `VisionBoard.exe`: dasselbe Board ohne Internet am PC, mit **eigenem, getrenntem Speicher**.
