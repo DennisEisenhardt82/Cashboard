@@ -246,22 +246,35 @@ $("#values").append(...VALUES.map(v => {
 }));
 // Eigene Sprüche im Programm: kein fremder Dienst, kaum Datenverbrauch
 const QUOTES = [
-  "Heute ist ein guter Anfang.",
-  "Kleine Schritte zählen auch.",
-  "Du schaffst mehr, als du denkst.",
-  "Jeder Haken bringt dich weiter.",
-  "Mut wächst beim Machen.",
-  "Freu dich über das, was schon klappt.",
-  "Gemeinsam geht es leichter.",
-  "Dranbleiben lohnt sich.",
-  "Pausen gehören zum Weg.",
-  "Dein Tempo ist genau richtig.",
-  "Aus Träumen werden Pläne.",
-  "Ein Lächeln ist ein guter Start.",
-  "Fang klein an, aber fang an.",
-  "Du darfst stolz auf dich sein.",
-  "Das Beste darf noch kommen.",
-  "Heute zählt, nicht perfekt sein."
+  // Zen und Buddhismus
+  "Atme. Dieser Moment gehört dir.",
+  "Lass los, was schwer ist.",
+  "In der Ruhe liegt deine Kraft.",
+  "Sei hier, nicht schon bei morgen.",
+  "Auch der Lotus wächst aus dem Schlamm.",
+  "Ein stiller Geist sieht klarer.",
+  "Jeder Atemzug ist ein neuer Anfang.",
+  // Familie
+  "Zuhause ist da, wo ihr zusammen seid.",
+  "Du hältst so vieles liebevoll zusammen.",
+  "Kinderlachen ist das schönste Mantra.",
+  "Gemeinsame Zeit ist der größte Schatz.",
+  // Glück
+  "Das Glück wohnt in kleinen Momenten.",
+  "Dankbarkeit macht aus wenig viel.",
+  "Dein Lächeln macht den Tag heller.",
+  "Heute darfst du einfach glücklich sein.",
+  // Liebe
+  "Du wirst geliebt, genau so wie du bist.",
+  "Liebe wächst, wenn man sie teilt.",
+  "Sei so sanft zu dir wie zu anderen.",
+  "Schön, dass es dich gibt.",
+  // Finanzen
+  "Jeder gesparte Euro ist ein Stück Ruhe.",
+  "Kleine Beträge füllen große Töpfe.",
+  "Wer weiß, was genug ist, ist reich.",
+  "Heute gespart, morgen gelassen.",
+  "Geduld lässt auch Erspartes wachsen."
 ];
 let quote = "";
 
