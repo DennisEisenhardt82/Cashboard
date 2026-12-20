@@ -1,0 +1,151 @@
+:root{
+  --green:#14402a; --gold:#c99a2e; --cream:#fdf6e3; --ink:#1d1d17;
+  --script:"Dancing Script","Segoe Script",cursive;
+  --serif:Lora,Georgia,serif;
+  --scale:1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#8f8d86;font-family:var(--serif);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.toolbar{position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:10px 16px;background:var(--green);color:var(--cream)}
+.toolbar button{border:0;border-radius:999px;padding:8px 20px;background:var(--cream);color:var(--green);font-weight:700}
+
+/* Das Board hat feste Maße (wie die Vorlage) und wird als Ganzes skaliert */
+.stage{width:calc(800px * var(--scale));height:calc(1213px * var(--scale));margin:12px auto}
+.board{position:relative;width:800px;height:1213px;overflow:hidden;transform:scale(var(--scale));transform-origin:0 0;background:#ddd}
+.layer{position:absolute;inset:0;width:800px;height:1213px;pointer-events:none}
+
+/* ---------- Mitte ---------- */
+.keyhole{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 5px rgba(255,250,230,.95)) drop-shadow(0 6px 12px rgba(60,45,10,.3))}
+.keyhole i{position:absolute;display:block;background:var(--cream)}
+.keyhole .circle{left:236px;top:316px;width:334px;height:320px;border-radius:50%;border:3px solid var(--gold)}
+.keyhole .tail{left:299px;top:580px;width:202px;height:340px;clip-path:polygon(0 0,100% 0,100% 30%,95% 65%,97% 74%,52% 100%,8% 75%,5% 45%)}
+.center{position:absolute;left:236px;top:326px;width:334px;text-align:center}
+h1{color:var(--green);line-height:1;font-weight:700}
+h1 span{display:block}
+h1 .my{font:700 58px/1 var(--script)}
+h1 .year{font:700 108px/.95 var(--serif);letter-spacing:-3px}
+h1 .vb{font:700 46px/1.1 var(--script);white-space:nowrap;transform:rotate(-3deg);border-bottom:4px solid var(--gold);margin:0 26px;padding-bottom:4px;display:flex;justify-content:center}
+.values{list-style:none;width:178px;margin:22px auto 0;text-align:left}
+.values li{display:flex;align-items:center;gap:10px;height:37px;font-size:21px;font-weight:700}
+.values .box{flex:none;width:25px;height:25px;border:3px solid var(--gold);border-radius:6px;display:grid;place-items:center;color:var(--green);font-size:24px;line-height:1}
+.values li.done .box{background:#e6efd8}
+.values li.done .box::after{content:"✔"}
+.values small{margin-left:auto;font-size:11px;color:#8a7a52;font-weight:500}
+.heart{font-size:74px;line-height:1;color:var(--gold);margin-top:2px;transition:transform .3s}
+.heart.full{color:#c0392b;transform:scale(1.15)}
+
+/* ---------- Karten ---------- */
+.card{position:absolute}
+.card h2{display:flex;align-items:center;justify-content:center;min-height:38px;margin:0 14px;padding:2px 8px;text-align:center;
+  font:700 24px/1.05 var(--script);background:linear-gradient(95deg,#e9b63d,#f7d470 55%,#e6ae33);border-radius:14px 6px 16px 5px;position:relative;z-index:1}
+.card.dark h2{background:var(--green);color:var(--cream)}
+.card .body{background:rgba(253,246,227,.93);border-radius:22px 34px 26px 38px;margin-top:-6px;padding:12px 10px 8px;box-shadow:0 0 8px 3px rgba(253,246,227,.8)}
+.row{display:flex;align-items:flex-start;gap:6px;margin-bottom:2px}
+.row input{appearance:none;flex:none;width:16px;height:16px;margin-top:2px;border:2px solid var(--green);border-radius:4px;background:#fff;cursor:pointer;display:grid;place-items:center}
+.row input:checked::after{content:"✔";color:var(--green);font-size:15px;line-height:1}
+.row input:disabled{opacity:.35;cursor:default}
+.row textarea{flex:1;min-width:0;border:0;border-bottom:1px dashed rgba(20,64,42,.25);background:transparent;resize:none;overflow:hidden;
+  font:500 13.5px/1.35 var(--serif);color:var(--ink)}
+.row textarea::placeholder{color:#a39a80;font-style:italic}
+.suggest{display:block;margin:4px auto 0;border:0;background:none;color:var(--green);font:700 11px var(--serif);opacity:.7}
+.suggest:hover{opacity:1;text-decoration:underline}
+
+/* ---------- Notizbuch ---------- */
+.notebook{clip-path:polygon(0 915px,75px 925px,145px 995px,135px 1055px,392px 1019px,570px 1213px,0 1213px)}
+.paper{position:absolute;inset:0;pointer-events:none;background:#fbf0d9;clip-path:polygon(200px 1052px,398px 1030px,448px 1104px,345px 1138px,262px 1168px,208px 1160px)}
+.next{position:absolute;left:190px;top:1054px;width:260px;transform:rotate(-9deg);text-align:center;font:700 27px/1.3 var(--script);color:var(--green)}
+.next span{display:block}
+.next.quoting{cursor:pointer}
+.next.quoting #quote{width:215px;margin:0 auto;font-size:21px;line-height:1.15;text-wrap:balance}
+.next .printtitle{display:none}
+.next span:first-child{font-size:34px}
+
+/* ---------- Ruhige Bewegung ---------- */
+.ambient{position:absolute;inset:0;pointer-events:none}
+.ambient i{position:absolute;display:block;border-radius:50%}
+/* Sonnenlicht atmet: Abendhimmel, Garten, Aussicht */
+.sun{width:190px;height:190px;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,214,130,.75),rgba(255,190,90,0) 68%);animation:glow 9s ease-in-out infinite}
+.sun.s1{left:268px;top:40px}
+.sun.s2{left:478px;top:-70px;animation-delay:-3s}
+.sun.s3{left:545px;top:830px;animation-delay:-6s}
+@keyframes glow{0%,100%{opacity:.2;transform:scale(.92)}50%{opacity:.85;transform:scale(1.08)}}
+/* Dampf über der Tasse */
+.steam{left:314px;top:236px;width:14px;height:44px;background:rgba(255,255,255,.85);filter:blur(7px);opacity:0;animation:steam 6s ease-in-out infinite}
+.steam:nth-of-type(5){left:332px;animation-delay:-2s}
+.steam:nth-of-type(6){left:348px;animation-delay:-4s}
+@keyframes steam{0%{opacity:0;transform:translate(0,12px) scaleY(.6)}35%{opacity:.7}100%{opacity:0;transform:translate(9px,-46px) scale(1.7,1.3)}}
+/* Die Blüte wiegt sich: eine runde Kopie dreht sich leicht um ihre Mitte */
+.bloom{clip-path:circle(66px at 75px 1131px);transform-origin:75px 1131px;animation:sway 8s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg) scale(1.01)}50%{transform:rotate(4deg) scale(1.04)}}
+.heart.full{animation:beat 3.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1.1)}50%{transform:scale(1.24)}}
+.values li.done .box::after,.row input:checked::after{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+#quote{animation:appear 1.4s ease}
+#quote.fresh{animation-name:appear2}
+@keyframes appear{from{opacity:0}}
+@keyframes appear2{from{opacity:0}}
+/* Wer in Windows Animationen ausgeschaltet hat, sieht ein ruhiges Bild */
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.steam{display:none}.sun{opacity:.4}}
+
+img[data-photo]:not([src]){visibility:hidden}
+.back{margin-right:auto;color:var(--cream);text-decoration:none;font-weight:700}
+.notice{max-width:760px;margin:12px auto 0;padding:12px 16px;border-radius:12px;background:var(--cream);font-size:14px}
+.notice a{color:var(--green);font-weight:700}
+
+/* ---------- Handy: Karten untereinander statt Plakat ---------- */
+@media screen and (max-width:700px){
+  body{background:var(--green);padding-bottom:env(safe-area-inset-bottom)}
+  .toolbar{gap:8px;padding:10px 12px}
+  .toolbar a,.toolbar button,.status{white-space:nowrap}
+  .status{font-size:12px}
+  .stage{width:auto;height:auto;margin:0}
+  .board{width:auto;height:auto;overflow:visible;transform:none;background:none;display:flex;flex-direction:column;gap:18px;padding-bottom:24px}
+  .notebook,.bloom,.paper,.keyhole,.ambient{display:none}
+  .hero{position:static;width:100%;height:56vw;min-height:200px;object-fit:cover;object-position:top}
+  .center{position:static;width:auto;margin:-52px 16px 0;padding:14px 10px 6px;background:var(--cream);border:3px solid var(--gold);border-radius:28px;z-index:1}
+  .center h1 .year{font-size:84px}
+  #cards{display:flex;flex-direction:column;gap:18px;padding:0 12px}
+  .card{position:static;width:auto!important}
+  .card h2{font-size:27px;min-height:44px}
+  .row{gap:10px;margin-bottom:8px}
+  .row input{width:24px;height:24px}
+  .row input:checked::after{font-size:21px}
+  .row textarea{font-size:16px}
+  .suggest{font-size:14px;padding:10px}
+  .next{position:static;width:auto;margin:0 12px;padding:14px;transform:none;background:var(--cream);border-radius:18px}
+  .next.quoting #quote{width:auto}
+  dialog label{padding:10px 0}
+}
+
+/* ---------- Auswahlfenster ---------- */
+dialog{margin:auto;width:min(380px,92vw);border:3px solid var(--gold);border-radius:18px;background:var(--cream);padding:22px}
+dialog::backdrop{background:rgba(20,30,20,.55)}
+dialog h2{font:700 30px var(--script);color:var(--green)}
+dialog p{font-size:13px;margin:4px 0 12px}
+dialog label{display:flex;gap:10px;padding:6px 0;cursor:pointer}
+dialog input{width:18px;height:18px;accent-color:var(--green)}
+dialog .done{margin-top:14px;width:100%;border:0;border-radius:999px;padding:10px;background:var(--green);color:var(--cream);font-weight:700}
+
+/* ---------- Drucken: eine Seite A4 ---------- */
+@page{size:A4 portrait;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  *,*::after{animation:none!important}
+  .ambient,.bloom,.toolbar,.suggest,dialog,.values small{display:none!important}
+  .stage{width:740px;height:1120px;margin:0 auto;overflow:hidden;break-inside:avoid}
+  .board{transform:scale(.923)}
+  .row textarea::placeholder{color:transparent}
+  .row textarea{border-bottom-color:transparent}
+  .row.blank{display:none}
+  /* gedruckt steht im Notizbuch immer der Titel, kein Spruch */
+  #quote{display:none!important}
+  .next .printtitle{display:block}
+  /* ganz leere Karte: drei Linien zum Beschriften von Hand */
+  .card.empty .row.blank:nth-child(-n+3){display:flex}
+  .card.empty textarea{border-bottom:1px solid #777}
+}

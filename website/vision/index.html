@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14402a">
+<title>My Vision Board 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<div class="toolbar">
+  <a class="back" id="back" href="../" hidden>← Cashboard</a>
+  <span class="status" id="status" role="status"></span>
+  <button id="printBtn" type="button">🖨 Drucken</button>
+</div>
+
+<p class="notice" id="notice" role="alert" hidden></p>
+
+<div class="stage" id="stage">
+  <main class="board" id="board">
+    <img class="layer hero" data-photo="collage.jpg" alt="">
+
+    <div class="ambient" aria-hidden="true">
+      <i class="sun s1"></i><i class="sun s2"></i><i class="sun s3"></i>
+      <i class="steam"></i><i class="steam"></i><i class="steam"></i>
+    </div>
+
+    <div class="keyhole" aria-hidden="true"><i class="circle"></i><i class="tail"></i></div>
+    <div class="center">
+      <h1 lang="en"><span class="my">My</span><span class="year">2027</span><span class="vb">Vision Board</span></h1>
+      <ul class="values" id="values"></ul>
+      <div class="heart" id="heart" title="Leuchtet, wenn alle fünf Haken gesetzt sind">♡</div>
+    </div>
+
+    <div id="cards"></div>
+
+    <img class="layer notebook" data-photo="notizbuch.png" alt="">
+    <img class="layer bloom" data-photo="notizbuch.png" alt="">
+    <div class="paper" aria-hidden="true"></div>
+    <div class="next" id="next" title="Anklicken für den nächsten Spruch"><span>2027</span><span id="quote">Mein nächstes Level</span><span class="printtitle">Mein nächstes Level</span></div>
+  </main>
+</div>
+
+<dialog id="picker">
+  <form method="dialog">
+    <h2 id="pickerTitle"></h2>
+    <p>Mehrfachauswahl: Angekreuztes steht auf der Karte (höchstens 4).</p>
+    <div id="pickerList"></div>
+    <button class="done">Fertig</button>
+  </form>
+</dialog>
+
+</body>
+</html>

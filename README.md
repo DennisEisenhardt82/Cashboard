@@ -89,6 +89,19 @@ Einmal anmelden – danach bleibt man angemeldet.
 - **Monat:** Ausgaben pro Topf, mit ‹ › durch die Monate blättern.
 - Was einer bucht, erscheint beim anderen automatisch (Live-Abgleich).
 
+## Vision Board
+
+Die Seite `website/vision/` (✨ im Cashboard) zeigt das Vision Board am Handy und PC, mit demselben Login.
+Einmalig einrichten:
+
+1. Supabase → **SQL Editor** → Inhalt von `supabase/vision.sql` → **Run**.
+2. Supabase → **Storage → vision** → `collage.jpg` und `notizbuch.png` aus `VisionBoard/img/` hochladen.
+
+Die Fotos gehören nicht in `website/` und nicht ins Repo. `VisionBoard/build.ps1` baut zusätzlich
+`VisionBoard.exe`: dasselbe Board ohne Internet am PC, mit **eigenem, getrenntem Speicher**.
+
+---
+
 ## Gut zu wissen
 
 - **Updates:** Nach jeder Änderung an der App in `website/sw.js` die Zahl bei `CACHE = "cashboard-vX"` um eins erhöhen.
