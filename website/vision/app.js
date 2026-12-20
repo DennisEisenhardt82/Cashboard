@@ -2,21 +2,21 @@
 
 // x/y/w = Lage auf dem 800×1213-Board · ideas = übersetzte Vorschläge aus der Vorlage
 const CARDS = [
-  { id:"home", title:"Zuhause & Familie", x:522, y:147, w:275,
+  { id:"home", crop:[490,40,310], title:"Zuhause & Familie", x:522, y:147, w:275,
     ideas:["Unser Zuhause absichern","Meine Eltern unterstützen","Stabilität für die Familie","Gemeinsame Familienzeit","Haus & Garten verschönern"] },
-  { id:"spirit", title:"Inneres Wachstum", x:4, y:294, w:246,
+  { id:"spirit", crop:[430,865,280], title:"Inneres Wachstum", x:4, y:294, w:246,
     ideas:["Im Glauben wachsen","Regelmäßig in der Bibel lesen","Gebet & Besinnung","Dankbarkeit üben","Zeit für Stille"] },
-  { id:"travel", title:"Reisen & Erlebnisse", x:562, y:390, w:235,
+  { id:"travel", crop:[410,440,390], title:"Reisen & Erlebnisse", x:562, y:390, w:235,
     ideas:["Neue Ziele entdecken","Ausruhen & Kraft tanken","Schöne Erinnerungen schaffen","Ein Familienurlaub","Ausflüge am Wochenende"] },
-  { id:"career", title:"Beruf & Berufung", x:4, y:446, w:244,
+  { id:"career", crop:[0,462,320], title:"Beruf & Berufung", x:4, y:446, w:244,
     ideas:["Im Beruf überzeugen","Ein starkes Portfolio aufbauen","Wichtige Zertifikate abschließen","Mein Einkommen erhöhen","Neues dazulernen"] },
-  { id:"money", title:"Finanzziele", x:14, y:662, w:288, dark:true,
+  { id:"money", crop:[0,690,320], title:"Finanzziele", x:14, y:662, w:288, dark:true,
     ideas:["Sparen & investieren","Schuldenfrei werden","Langfristig Vermögen aufbauen","Mehrere Einkommensquellen","Notgroschen auffüllen"] },
-  { id:"health", title:"Gesundheit & Wohlbefinden", x:510, y:662, w:287,
+  { id:"health", crop:[430,660,370], title:"Gesundheit & Wohlbefinden", x:510, y:662, w:287,
     ideas:["Auf meine Gesundheit achten","Aktiv & voller Energie bleiben","Gesund essen","Genug Ruhe & Erholung","Zur Vorsorge gehen"] },
-  { id:"creative", title:"Kreative Ziele", x:76, y:858, w:305,
+  { id:"creative", crop:[0,905,340], title:"Kreative Ziele", x:76, y:858, w:305,
     ideas:["Meine Bücher veröffentlichen","Digitale Produkte ausbauen","Meine Marke als Autor stärken","Online sichtbarer werden","Ein Hobby neu beleben"] },
-  { id:"life", title:"Lifestyle & Freiheit", x:500, y:862, w:297, dark:true,
+  { id:"life", crop:[440,975,360], title:"Lifestyle & Freiheit", x:500, y:862, w:297, dark:true,
     ideas:["Mehr Balance & Flexibilität","Zeit für das Wesentliche","Nach eigenen Regeln leben","Ein Leben, das ich genieße","Weniger Bildschirmzeit"] }
 ];
 
@@ -81,6 +81,7 @@ async function loadPhotos() {
       url = URL.createObjectURL(data);
     }
     images.filter(i => i.dataset.photo === name).forEach(i => i.src = url);
+    if (name === "collage.jpg") document.documentElement.style.setProperty("--collage", `url("${url}")`);
   }));
 }
 
@@ -144,6 +145,8 @@ function update() {
       row.classList.toggle("blank", !filled);
     });
     node.classList.toggle("empty", state[c.id].every(i => !i.text.trim()));
+    const goals = state[c.id].filter(i => i.text.trim());
+    node.querySelector(".toggle small").textContent = goals.length ? `${goals.filter(i => i.done).length}/${goals.length}` : "";
   }
   let all = true;
   VALUES.forEach((v, n) => {
@@ -165,6 +168,8 @@ function fillRows(id) {
   document.querySelectorAll(`#card-${id} textarea`).forEach((t, i) => t.value = state[id][i].text);
 }
 
+const phone = matchMedia("screen and (max-width:700px)");
+
 function buildCard(c) {
   const node = el("section", { className: "card" + (c.dark ? " dark" : ""), id: "card-" + c.id });
   node.style.cssText = `left:${c.x}px;top:${c.y}px;width:${c.w}px`;
@@ -183,7 +188,26 @@ function buildCard(c) {
   const more = el("button", { type: "button", className: "suggest", textContent: "☰ Vorschläge" });
   more.addEventListener("click", () => openPicker(c));
   body.append(more);
-  node.append(el("h2", { textContent: c.title }), body);
+  // Am Handy: eigenes Bild, und die Ziele klappen beim Antippen auf
+  const pic = el("div", { className: "pic" });
+  const [x, y, w] = c.crop, h = w * 9 / 16;
+  pic.style.backgroundSize = `${80000 / w}% auto`;
+  pic.style.backgroundPosition = `${x / (800 - w) * 100}% ${y / (1213 - h) * 100}%`;
+  const toggle = el("button", { type: "button", className: "toggle" });
+  toggle.append(el("span", { textContent: c.title }), el("small"));
+  const flip = () => {
+    toggle.setAttribute("aria-expanded", node.classList.toggle("open"));
+    grow();
+  };
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.addEventListener("click", flip);
+  pic.addEventListener("click", flip);
+  const sync = () => toggle.disabled = !phone.matches;   // am PC ist immer alles offen
+  phone.addEventListener("change", () => { sync(); grow(); });
+  sync();
+  const head = el("h2");
+  head.append(toggle);
+  node.append(pic, head, body);
   return node;
 }
 
