@@ -67,7 +67,7 @@ insert into public.pots (id, name, bank, color, text_color, ring_color, sort) va
   (11, 'Essen (Mastercard-Bons)', 'ING',                '#C79AB5', '#7E4E6A', '#C79AB5', 12),
   (14, 'Fun Pocket Sandra',       'ING',                '#E0A3B8', '#8C4A62', '#E0A3B8', 13),
   (13, 'Fun Pocket Dennis',       'ING',                '#8FA8D6', '#44598A', '#8FA8D6', 14),
-  (17, 'Rente',                   'ING',                '#93B58C', '#4C6A45', '#93B58C', 15),
+  (17, 'Rente',                   'Scalable',           '#93B58C', '#4C6A45', '#93B58C', 15),
   ( 5, 'Taschengeld Sandra',      'Blaue Geldkassette', '#C4A7C9', '#6E4B73', '#C4A7C9', 16),
   (15, 'Taschengeld Dennis',      'Blaue Geldkassette', '#A9B6C2', '#55626E', '#A9B6C2', 17)
 on conflict (id) do nothing;

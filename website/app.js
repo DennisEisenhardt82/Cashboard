@@ -13,7 +13,7 @@ const pad = n => String(n).padStart(2, "0");
 const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const todayStr = () => isoDate(new Date());
 
-const BANK_ORDER = ["Trade Republic", "Haspa", "ING", "Blaue Geldkassette"];
+const BANK_ORDER = ["Trade Republic", "Haspa", "ING", "Scalable", "Blaue Geldkassette"];
 
 const CFG = window.CASHBOARD_CONFIG || {};
 const configured = !!CFG.SUPABASE_URL && !CFG.SUPABASE_URL.includes("DEIN-PROJEKT") && !!CFG.SUPABASE_ANON_KEY && !CFG.SUPABASE_ANON_KEY.includes("DEIN-");
