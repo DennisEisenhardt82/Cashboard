@@ -58,7 +58,7 @@ insert into public.pots (id, name, bank, color, text_color, ring_color, sort) va
   ( 6, 'Autoversicherung',        'Trade Republic',     '#B3AA86', '#6A6244', '#B3AA86',  3),
   ( 7, 'TÜV + Service',           'Trade Republic',     '#A6A35A', '#646130', '#A6A35A',  4),
   (12, 'Fabio KFO',               'Trade Republic',     '#8FB8C9', '#3F6A7C', '#8FB8C9',  5),
-  (16, 'Rente',                   'Trade Republic',     '#C2A878', '#6E5730', '#C2A878',  6),
+  (16, 'Zinsen',                  'Trade Republic',     '#C2A878', '#6E5730', '#C2A878',  6),
   ( 3, 'Ausflüge',                'ING',                '#C9A54E', '#7A5E1E', '#C9A54E',  7),
   ( 4, 'Kleidung',                'ING',                '#E39A6B', '#A4552C', '#E39A6B',  8),
   ( 8, 'Weihnachten',             'ING',                '#D08C86', '#8E4A45', '#D08C86',  9),
